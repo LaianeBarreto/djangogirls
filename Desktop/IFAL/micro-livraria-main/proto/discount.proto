@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package discount;
+
+message ProductID {
+    int32 id = 1;
+}
+
+message DiscountResponse {
+    float percentage = 1; // Ex: 0.10 para 10% de desconto
+}
+
+service DiscountService {
+    // Calcula o desconto para um produto específico.
+    rpc GetDiscount(ProductID) returns (DiscountResponse) {}
+}
